@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ឃ្លាំងរូបភាព និងឯកសារ - Public Page Assets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <span class="badge">Public Page Assets</span>
+      <h1>បញ្ជីរូបភាព និងឯកសារ</h1>
+      <p>ផ្ទុក និងគ្រប់គ្រងមាតិកាត្រៀមបញ្ចូលទៅកាន់ Public Page ដោយមានសណ្ដាប់ធ្នាប់</p>
+    </header>
+
+    <section class="toolbar">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="ស្វែងរកឈ្មោះរូបភាព ឬឯកសារ..."
+        aria-label="ស្វែងរក"
+      />
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">ទាំងអស់</button>
+        <button class="filter-btn" data-filter="image">រូបភាព</button>
+        <button class="filter-btn" data-filter="doc">ឯកសារ</button>
+      </div>
+    </section>
+
+    <section class="grid" id="assetGrid">
+      <!-- កាតទី ១៖ រូបភាព -->
+      <article class="card" data-type="image">
+        <div class="thumb">
+          <img src="02_Ready_To_Post/pic-3.jpg" alt="រូបភាពគំរូ" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="fallback-icon" style="display:none;">🖼️ រូបភាព</div>
+        </div>
+        <div class="card-body">
+          <span class="tag tag-image">02_Ready_To_Post</span>
+          <h2>រូបភាពផ្សព្វផ្សាយប្រចាំថ្ងៃ</h2>
+          <p class="meta">ប្រភេទ៖ JPG • ត្រៀមផុស</p>
+          <div class="actions">
+            <a href="02_Ready_To_Post/pic-3.jpg" target="_blank" class="btn btn-view">បើកមើល</a>
+            <a href="02_Ready_To_Post/pic-3.jpg" download class="btn btn-download">ទាញយក</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- កាតទី ២៖ ឯកសារ -->
+      <article class="card" data-type="doc">
+        <div class="thumb doc-thumb">
+          <div class="fallback-icon">📄 ឯកសារ</div>
+        </div>
+        <div class="card-body">
+          <span class="tag tag-doc">04_Captions_And_Docs</span>
+          <h2>អត្ថបទ Caption និង Hashtags</h2>
+          <p class="meta">ប្រភេទ៖ DOCX / PDF • កំណត់ចំណាំ</p>
+          <div class="actions">
+            <a href="04_Captions_And_Docs/LKA_1976_Law.pdf" target="_blank" class="btn btn-view">បើកមើល</a>
+            <a href="04_Captions_And_Docs/LKA_1976_Law.pdf" download class="btn btn-download">ទាញយក</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+    let currentFilter = 'all';
+
+    function filterCards() {
+      const keyword = searchInput.value.toLowerCase().trim();
+      cards.forEach((card) => {
+        const type = card.getAttribute('data-type');
+        const text = card.innerText.toLowerCase();
+        const matchType = currentFilter === 'all' || type === currentFilter;
+        const matchText = text.includes(keyword);
+        card.style.display = matchType && matchText ? 'flex' : 'none';
+      });
+    }
+
+    searchInput.addEventListener('input', filterCards);
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.getAttribute('data-filter');
+        filterCards();
+      });
+    });
+  </script>
+</body>
+</html>
