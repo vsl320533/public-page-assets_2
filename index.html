@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ឃ្លាំងរូបភាព និងឯកសារ - Public Page Assets | Using HTML CSS JS</title>
+  <title>ឃ្លាំងរូបភាព និងឯកសារ - Public Page Assets</title>
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://vsl320533.github.io/public-page-assets_2/" />
@@ -70,7 +70,7 @@
   </div>
 </div>
 
-      </article>
+      <article>
 
       <!-- កាតទី ២៖ ឯកសារ -->
       <article class="card" data-type="doc">
@@ -87,36 +87,59 @@
           </div>
         </div>
       </article>
+     <!-- កាតវីដេអូ -->
+<div class="card" data-type="video">
+  <div class="thumb vid-thumb">
+    <video controls preload="metadata" playsinline>
+      <source src="videos/floating.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="card-body">
+    <span class="tag tag-video">03_Video_Clips</span>
+    <h2>វីដេអូបង្ហាញស្នាដៃថ្មី</h2>
+    <p class="meta">ប្រភេទ៖ MP4 • ត្រៀមផ្សព្វផ្សាយ</p>
+    <div class="actions">
+      <a href="videos/floating.mp4" target="_blank" rel="noopener" class="btn btn-outline">បើកមើល</a>
+      <a href="videos/floating.mp4" download class="btn btn-primary">ទាញយក</a>
+    </div>
+  </div>
+</div>
+
     </section>
   </main>
 
   <script>
-    const searchInput = document.getElementById('searchInput');
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.card');
-    let currentFilter = 'all';
+  const searchInput = document.getElementById('searchInput');
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.card');
+  let currentFilter = 'all';
 
-    function filterCards() {
-      const keyword = searchInput.value.toLowerCase().trim();
-      cards.forEach((card) => {
-        const type = card.getAttribute('data-type');
-        const text = card.innerText.toLowerCase();
-        const matchType = currentFilter === 'all' || type === currentFilter;
-        const matchText = text.includes(keyword);
-        card.style.display = matchType && matchText ? 'flex' : 'none';
-      });
-    }
+  function filterCards() {
+    const keyword = searchInput ? searchInput.value.toLowerCase().trim() : '';
 
-    searchInput.addEventListener('input', filterCards);
+    cards.forEach((card) => {
+      const type = (card.getAttribute('data-type') || '').toLowerCase();
+      const text = (card.innerText || '').toLowerCase();
+      const matchType = currentFilter === 'all' || type === currentFilter;
+      const matchText = keyword === '' || text.includes(keyword);
 
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentFilter = btn.getAttribute('data-filter');
-        filterCards();
-      });
+      card.style.display = matchType && matchText ? '' : 'none';
     });
-  </script>
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', filterCards);
+  }
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = (btn.getAttribute('data-filter') || 'all').toLowerCase();
+      filterCards();
+    });
+  });
+</script>
+
 </body>
 </html>
